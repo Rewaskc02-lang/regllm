@@ -258,6 +258,21 @@ regllm export out --to azure-foundry-sft -o export/azure   # files + README.md w
 regllm eval predictions.jsonl --records out/records.jsonl  # score per task
 ```
 
+### Build options
+
+| Option | Default | What it changes |
+| --- | --- | --- |
+| `--templates` | `requirement_qa,definition,compliance_check,comparison` | Comma-separated list of record types to generate |
+| `--closed-book` | Off | Leave the provision text out of prompts |
+| `--eval-fraction` | `0.2` | Set the share of provisions held out for evaluation |
+| `--max-items` | `3` | Cap definition and compliance-check items per provision |
+
+Splits are assigned per provision so that no held-out provision appears in a training record.
+
+```bash
+uv run regllm build examples/corpus --templates requirement_qa,compliance_check --closed-book -o out
+```
+
 With the optional `llm` extra installed, `regllm build DIR --llm-model MODEL -o OUT`
 adds model-written scenarios. Provider errors are counted per provision after
 the provider client's retries; the build continues and saves usable template
